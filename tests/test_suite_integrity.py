@@ -40,7 +40,7 @@ class TestSuiteIntegrityAndPdf(unittest.TestCase):
         self.assertIn("thead { display: table-header-group; }", styled)
 
     def test_encyclopedia_continuity_and_manifest_version_parity(self):
-        enc = (ROOT / "Universal_Cybersecurity_Attack_Encyclopedia.md").read_text(encoding="utf-8")
+        enc = (ROOT / "skills" / "security-audit-skill-all" / "references" / "Universal_Cybersecurity_Attack_Encyclopedia.md").read_text(encoding="utf-8")
         nums = [int(m.group(1)) for m in re.finditer(r"(?m)^(\d+)\.\s+\*\*", enc)]
         missing = [i for i in range(1, 533) if i not in nums]
         self.assertEqual(missing, [])
@@ -62,15 +62,14 @@ class TestSuiteIntegrityAndPdf(unittest.TestCase):
             self.assertNotIn('in "${tail_parts[@]}"', sh_txt, msg=f"Unsafe unguarded empty array loop in {rel}")
         self.assertIn('leaf_canon="$(canon_dir "${p}")"', (ROOT / "uninstall.sh").read_text(encoding="utf-8"))
 
-        for rel in ("plugin.json", ".codex-plugin/plugin.json", "INSTALL.md", ".opencode/INSTALL.md"):
+        for rel in ("plugin.json", ".codex-plugin/plugin.json", "docs/INSTALL.md", ".opencode/INSTALL.md"):
             self.assertNotIn("your-org", (ROOT / rel).read_text(encoding="utf-8"), msg=f"Squattable your-org in {rel}")
 
     def test_no_stale_524_or_broken_root_links(self):
         for rel in (
-            "SKILL.md",
             "skills/security-audit-skill-all/SKILL.md",
             "README.md",
-            "CROSS-REFERENCE-MATRIX.md",
+            "skills/security-audit-skill-all/references/CROSS-REFERENCE-MATRIX.md",
             ".codex-plugin/plugin.json",
             ".gemini/commands/security-audit-skill-all.toml",
             ".opencode/commands/security-audit-skill-all.md",
@@ -79,14 +78,15 @@ class TestSuiteIntegrityAndPdf(unittest.TestCase):
             self.assertNotIn("524", (ROOT / rel).read_text(encoding="utf-8"), msg=f"Stale 524 in {rel}")
 
         broken = []
-        for md in sorted(ROOT.glob("*.md")):
+        md_files = list(ROOT.glob("*.md")) + list((ROOT / "docs").glob("*.md")) + list((ROOT / "skills" / "security-audit-skill-all").rglob("*.md"))
+        for md in sorted(md_files):
             txt = md.read_text(encoding="utf-8")
             for m in re.finditer(r"\[[^\]]+\]\(([^)#:\s]+)\)", txt):
                 tgt = m.group(1)
                 if tgt.startswith(("http", "file:", "#")):
                     continue
-                if not (ROOT / tgt).exists():
-                    broken.append((md.name, tgt))
+                if not (md.parent / tgt).resolve().exists():
+                    broken.append((md.relative_to(ROOT).as_posix(), tgt))
         self.assertEqual(broken, [])
 
 

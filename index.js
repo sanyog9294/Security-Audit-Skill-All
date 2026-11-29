@@ -20,7 +20,7 @@ export const pluginMetadata = {
   command: "/security-audit-skill-all",
   version: "3.0.3",
   root: PLUGIN_ROOT,
-  entrypoint: path.join(PLUGIN_ROOT, "SKILL.md"),
+  entrypoint: path.join(PLUGIN_ROOT, "skills", "security-audit-skill-all", "SKILL.md"),
 };
 
 export default SecurityAuditSkillAllPlugin;

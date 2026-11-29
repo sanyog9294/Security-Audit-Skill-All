@@ -21,7 +21,7 @@ Security updates and bug fixes are maintained for the active `3.x` release line:
 
 ## Reporting a Vulnerability
 
-If you discover a security issue in the installers (`install.ps1`, `install.sh`, `uninstall.ps1`, `uninstall.sh`), validators ([validators/](validators/validate-findings.cjs)), Python utilities ([scripts/](scripts/check_versions_eol.py)), or AI instruction boundaries ([SKILL.md](SKILL.md), [rules/AGENTS.md](rules/AGENTS.md)):
+If you discover a security issue in the installers (`install.ps1`, `install.sh`, `uninstall.ps1`, `uninstall.sh`), validators ([validators/](validators/validate-findings.cjs)), Python utilities ([scripts/](scripts/check_versions_eol.py)), or AI instruction boundaries ([SKILL.md](skills/security-audit-skill-all/SKILL.md), [rules/AGENTS.md](rules/AGENTS.md)):
 
 1. **Do not open a public GitHub issue.**
 2. Report privately via [GitHub Security Advisories](https://github.com/sanyog9294/Security-Audit-Skill-All/security/advisories/new).

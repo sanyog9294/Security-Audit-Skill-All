@@ -1,7 +1,7 @@
 # STANDARDIZED SECURITY AUDIT REPORT TEMPLATE
 ### AI Agent Report Skeleton & Generation Instructions (`REPORT-TEMPLATE.md`)
 
-> **Instructions for AI Audit Agents:** When entering **Phase 6 (Reporting)** of [`SKILL.md`](SKILL.md), use the exact Markdown skeleton below to produce `{ProjectName}_Security_Audit_Report_YYYY-MM-DD.md` inside the audited workspace (or split multi-file runs into `REPORT.md`, `FINDINGS-DETAIL.md`, and `NEEDS-VALIDATION.md`). Optionally compile directly to branded A4 PDF using `python scripts/generate_pdf_report.py --target-dir "<target>" --input-file "<markdown-report>"`.
+> **Instructions for AI Audit Agents:** When entering **Phase 6 (Reporting)** of [`SKILL.md`](../SKILL.md), use the exact Markdown skeleton below to produce `{ProjectName}_Security_Audit_Report_YYYY-MM-DD.md` inside the audited workspace (or split multi-file runs into `REPORT.md`, `FINDINGS-DETAIL.md`, and `NEEDS-VALIDATION.md`). Optionally compile directly to branded A4 PDF using `python scripts/generate_pdf_report.py --target-dir "<target>" --input-file "<markdown-report>"`.
 > - Assign sequential Finding IDs using `{PROJECT}-{DOMAIN}-{SEQ}` from [`AUDIT-CORE-METHODOLOGY.md`](AUDIT-CORE-METHODOLOGY.md).
 > - Classify confirmed findings using qualitative severity tiers (`CRITICAL`, `HIGH`, `MEDIUM`, `LOW`, `INFORMATIONAL`) capped at `overall_severity <= impact`, and keep **`needs_validation`** items strictly separate with **NO severity**.
 > - Cap framework references to **at most 2–3 high-level parent weakness classes/tactics** (no exact CVSS vector strings, no granular sub-technique ID chains, no unredacted secrets, no weaponized exploit payloads).
