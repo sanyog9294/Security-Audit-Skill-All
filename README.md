@@ -17,6 +17,10 @@
 
 [Quick Install](#-1-quick-install) · [Supported Harnesses](#-2-supported-ai-harnesses) · [Architecture](#-3-six-stage-audit-architecture) · [Tooling & Tests](#-4-executable-tooling--verification) · [Module Inventory](#-5-complete-suite-inventory) · [Security Policy](SECURITY.md)
 
+<br />
+
+<img src="assets/social-preview.jpg" width="840" alt="Security-Audit-Skill-All Banner — Universal Cross-Agent Security Audit Suite" />
+
 </div>
 
 ---
