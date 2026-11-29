@@ -1,0 +1,23 @@
+# Normalize line endings across Windows, macOS, and Linux contributors
+* text=auto eol=lf
+
+# POSIX scripts & tooling must strictly keep LF line endings for Linux/macOS CI
+*.sh text eol=lf
+*.py text eol=lf
+*.js text eol=lf
+*.cjs text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.toml text eol=lf
+*.svg text eol=lf
+
+# PowerShell scripts use Windows CRLF
+*.ps1 text eol=crlf
+
+# Binary assets
+*.pdf binary
+*.png binary
+*.jpg binary
+*.ico binary

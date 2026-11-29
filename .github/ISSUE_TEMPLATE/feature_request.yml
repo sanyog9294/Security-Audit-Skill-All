@@ -1,0 +1,33 @@
+name: Feature or Module Enhancement
+description: Propose a new audit check, language pattern, EOL product entry, or harness integration.
+title: "[Enhancement]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Component Area
+      options:
+        - Domain Audit Module (AUDIT-*.md)
+        - Language Patterns / Frontend / Backend
+        - Encyclopedia Entry
+        - Validators & Schema (validators/)
+        - EOL / PDF Tooling (scripts/, data/)
+        - Installers & Multi-Agent Manifests
+        - Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Problem & Proposed Solution
+      description: Describe the gap, relevant standards/CWEs, and how it fits the non-destructive offline model.
+    validations:
+      required: true
+  - type: checkboxes
+    id: alignment
+    attributes:
+      label: Guardrail Alignment
+      options:
+        - label: Compatible with strictly non-destructive, offline-first auditing
+          required: true

@@ -1,0 +1,17 @@
+{
+  "name": "security-audit-skill-all",
+  "displayName": "Security Audit Skill All",
+  "version": "3.0.3",
+  "description": "Universal non-destructive security audit suite and 28-domain vulnerability catalog covering web/APIs, all frontend and backend languages, OS/SSH, cloud/Kubernetes, AD/IAM, AI/LLMs/MCP, supply chain, DB/privacy, Web3, IoT, ICS, and hardware.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Run /security-audit-skill-all on this repository and write a full report",
+    "Audit this web API and frontend codebase across all detected languages",
+    "Audit this cloud, Kubernetes, and CI/CD configuration for misconfigurations"
+  ],
+  "author": {
+    "name": "Security-Audit-Skill-All Contributors"
+  },
+  "homepage": "https://github.com/sanyog9294/Security-Audit-Skill-All",
+  "repository": "https://github.com/sanyog9294/Security-Audit-Skill-All"
+}

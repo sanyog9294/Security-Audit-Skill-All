@@ -1,0 +1,46 @@
+name: Bug Report
+description: Report a bug in installers, JSON validators, Python tooling, or audit instructions.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: >
+        Thanks for reporting an issue. Please do **not** include secrets, internal
+        company data, or unreleased vulnerability reports here — see `SECURITY.md`
+        for responsible disclosure instructions.
+  - type: dropdown
+    id: harness
+    attributes:
+      label: AI Agent Harness
+      options:
+        - Google Antigravity
+        - OpenAI Codex
+        - OpenCode
+        - Claude Code
+        - Gemini CLI
+        - Cursor / Generic Agent Skills
+        - Standalone CLI / Tooling
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Plugin Version & Runtime
+      description: Output of `node -v`, `python --version`, and your OS (e.g., Windows 11, Ubuntu 24.04, macOS 15).
+      placeholder: "v3.0.3 | Node v22.x | Python 3.13 | Linux"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What Happened?
+      description: Clear description of the bug and expected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction Steps / Validator Output
+      description: Minimal commands or logs (redact any tokens or local sensitive paths).
+      render: shell

@@ -1,0 +1,9 @@
+description = "Run comprehensive non-destructive multi-domain & multi-language security audit"
+prompt = """
+Execute the Security Audit Skill All workflow on target: $ARG1 (if empty, audit the current workspace directory).
+
+1. Load `SKILL.md`, `AUDIT-CORE-METHODOLOGY.md`, `AUDIT-RECONNAISSANCE-AND-LEDGER.md`, `AUDIT-HUNTING-AND-VALIDATION.md`, `AUDIT-THREAT-MODELING-AND-ARCHITECTURE.md`, `AUDIT-DIFFERENTIAL-AND-VARIANT-ANALYSIS.md`, and `CROSS-REFERENCE-MATRIX.md` from `{{PLUGIN_ROOT}}` (or `~/.agents/skills/security-audit-skill-all` / `~/.gemini/config/plugins/security-audit-skill-all`).
+2. Detect all target infrastructure domains and every frontend, backend, database, mobile, smart-contract, or IaC language present.
+3. Execute 4-track recon, runtime/dependency/OS EOL currency extraction (`AUDIT-DEPENDENCY-RUNTIME-AND-EOL.md`, `scripts/check_versions_eol.py`), non-destructive zero-telemetry local scans (`LANGUAGE-GREP-PATTERNS.md`, `--metrics=off --offline`), trace boundary flows through matching `AUDIT-*.md` modules, and verify against `Universal_Cybersecurity_Attack_Encyclopedia.md` (`532` entries).
+4. Confirm every finding independently (`confirmed` vs `needs_validation` vs `rejected`), validate structured outputs with `validators/`, redact credentials, output `{ProjectName}_Security_Audit_Report_YYYY-MM-DD.md` matching `REPORT-TEMPLATE.md`, and compile an executive PDF via `scripts/generate_pdf_report.py`.
+"""
