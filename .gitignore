@@ -1,0 +1,40 @@
+# Python bytecode & test caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / package manager artifacts
+node_modules/
+npm-debug.log*
+*.tgz
+
+# Generated audit outputs & runtime scratch directories
+*_Security_Audit_Report_*.md
+*_Security_Audit_Report_*.pdf
+/architecture.md
+scratch/
+artifacts/
+coverage-ledger*.json
+findings*.json
+
+# Environment files & local credentials
+.env
+.env.*
+*.pem
+*.key
+
+# Editor & OS metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.tmp
+*.bak
+*.log

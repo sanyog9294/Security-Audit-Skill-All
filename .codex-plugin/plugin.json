@@ -1,0 +1,44 @@
+{
+  "name": "security-audit-skill-all",
+  "version": "3.0.3",
+  "description": "Universal non-destructive, zero-telemetry security audit plugin covering 28 domains, 532 cataloged weakness classes, runtime/library/OS EOL & CVE checks, network appliances, modern DevOps/endpoints, threat modeling, differential/variant offline SAST, coverage-ledger hunting/verification waves, schema validators, PDF reporting, and all major languages.",
+  "author": {
+    "name": "Security-Audit-Skill-All Contributors"
+  },
+  "homepage": "https://github.com/sanyog9294/Security-Audit-Skill-All",
+  "repository": "https://github.com/sanyog9294/Security-Audit-Skill-All",
+  "license": "MIT",
+  "keywords": [
+    "security-audit",
+    "vulnerability-assessment",
+    "appsec",
+    "cloud-security",
+    "devsecops",
+    "code-review",
+    "owasp",
+    "kubernetes",
+    "dotnet",
+    "llm-security"
+  ],
+  "skills": "./skills/",
+  "agents": "./agents/",
+  "interface": {
+    "displayName": "Security Audit Skill All",
+    "shortDescription": "Exhaustive multi-domain & multi-language defensive security audit suite",
+    "longDescription": "Universal non-destructive security audit plugin for AI coding agents. Covers Web/API, OS/SSH, Cloud/Kubernetes, Active Directory, Cryptography/PKI, AI/LLM/MCP, Supply Chain/CI-CD, Databases/Privacy, Web3, Mobile/IoT, ICS/SCADA, Hardware, and all frontend and backend languages.",
+    "developerName": "Security-Audit-Skill-All Contributors",
+    "category": "Engineering",
+    "capabilities": [
+      "Interactive",
+      "Read"
+    ],
+    "defaultPrompt": [
+      "Run a full security audit on this workspace",
+      "Check frontend and backend code against language security patterns",
+      "Audit Kubernetes, Terraform, and CI/CD supply-chain configurations"
+    ],
+    "brandColor": "#0F766E",
+    "composerIcon": "./assets/logo.svg",
+    "logo": "./assets/logo.svg"
+  }
+}

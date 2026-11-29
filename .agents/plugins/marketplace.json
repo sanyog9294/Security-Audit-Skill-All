@@ -1,0 +1,17 @@
+{
+  "name": "security-audit-skill-all-marketplace",
+  "owner": {
+    "name": "Security-Audit-Skill-All Contributors"
+  },
+  "plugins": [
+    {
+      "name": "security-audit-skill-all",
+      "description": "Universal 28-domain, multi-language non-destructive AI security audit suite.",
+      "version": "3.0.3",
+      "source": "./",
+      "category": "Security",
+      "skills": "./skills/",
+      "agents": "./agents/"
+    }
+  ]
+}

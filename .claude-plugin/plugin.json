@@ -1,0 +1,25 @@
+{
+  "name": "security-audit-skill-all",
+  "version": "3.0.3",
+  "description": "Universal non-destructive security audit plugin covering 28 domains and all frontend/backend programming languages.",
+  "author": {
+    "name": "Security-Audit-Skill-All Contributors"
+  },
+  "license": "MIT",
+  "keywords": [
+    "security",
+    "security-audit",
+    "appsec",
+    "devsecops",
+    "multi-language"
+  ],
+  "skills": [
+    "./skills/security-audit-skill-all"
+  ],
+  "commands": [
+    "./commands"
+  ],
+  "agents": [
+    "./agents"
+  ]
+}

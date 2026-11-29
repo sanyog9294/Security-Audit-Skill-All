@@ -1,0 +1,44 @@
+name: Security-Audit-Skill-All CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22"
+
+      - name: Setup Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e53bc8e8e245ad # v5.6.0
+        with:
+          python-version: "3.13"
+
+      - name: Lint installers and parse manifests
+        run: |
+          bash -n install.sh uninstall.sh
+          python -c "import json, tomllib; tomllib.loads(open('.gemini/commands/security-audit-skill-all.toml', 'rb').read().decode()); [json.load(open(p, encoding='utf-8')) for p in ('package.json', 'plugin.json', '.claude-plugin/plugin.json', '.claude-plugin/marketplace.json', '.codex-plugin/plugin.json', '.agents/plugins/marketplace.json', 'data/eol-baseline.json', 'validators/report-schema.json')]"
+
+      - name: Run schema validator tests
+        run: node --test validators/*.test.cjs
+
+      - name: Run Python unit & suite integrity tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Compile-check Python tooling
+        run: python -m py_compile scripts/check_versions_eol.py scripts/generate_pdf_report.py

@@ -1,0 +1,57 @@
+{
+  "name": "security-audit-skill-all",
+  "version": "3.0.3",
+  "description": "Universal cross-agent security audit plugin for Antigravity, Codex, OpenCode, Claude Code, Cursor, and Gemini CLI.",
+  "type": "module",
+  "main": "./index.js",
+  "scripts": {
+    "test": "node --test validators/*.test.cjs && python -m unittest discover -s tests -v"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./opencode": "./.opencode/plugin.js"
+  },
+  "files": [
+    "*.md",
+    "plugin.json",
+    "index.js",
+    "install.ps1",
+    "install.sh",
+    "uninstall.ps1",
+    "uninstall.sh",
+    "assets/",
+    "data/",
+    "docs/",
+    "validators/",
+    "scripts/",
+    "tests/",
+    "skills/",
+    "commands/",
+    "agents/",
+    "rules/",
+    ".codex-plugin/",
+    ".claude-plugin/",
+    ".agents/",
+    ".opencode/",
+    ".codex/",
+    ".gemini/"
+  ],
+  "keywords": [
+    "security-audit",
+    "ai-agent-plugin",
+    "agent-skills",
+    "opencode",
+    "codex",
+    "antigravity",
+    "claude-code"
+  ],
+  "homepage": "https://github.com/sanyog9294/Security-Audit-Skill-All#readme",
+  "bugs": {
+    "url": "https://github.com/sanyog9294/Security-Audit-Skill-All/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sanyog9294/Security-Audit-Skill-All.git"
+  },
+  "license": "MIT"
+}
