@@ -10,7 +10,7 @@
 | Mode | Trigger Condition | Permitted Side Effects & Artifacts |
 | :--- | :--- | :--- |
 | **Guidance Mode** *(Default)* | User asks targeted security questions, reviews a snippet/PR diff, or requests methodology help | Read-only source review + inline guidance only. **Do NOT** generate full run ledgers, agent scratch trees, or full audit report files unless asked. |
-| **Full Audit Mode** | User invokes `/security-audit-skill-all <target>` or requests a comprehensive / end-to-end codebase audit | Execute full 6-phase workflow ([`SKILL.md`](SKILL.md)), maintain coverage ledger & findings state, compile standardized Markdown + optional Executive PDF report. |
+| **Full Audit Mode** | User invokes `/security-audit-skill-all <target>` or requests a comprehensive / end-to-end codebase audit | Execute full 6-phase workflow ([`SKILL.md`](../SKILL.md)), maintain coverage ledger & findings state, compile standardized Markdown + optional Executive PDF report. |
 
 ### Universal Execution Safety & Write Isolation
 Static source analysis is strictly read-only. Whenever local build checks, existing unit tests, parsers, sanitizer harnesses, or dummy-tenant checks are executed:
@@ -106,7 +106,7 @@ Before assigning **`confirmed`**, every Phase 3 Verifier MUST confirm all 7 chec
 7. **Evidence Hygiene Enforced:** Credentials, JWTs, cookies, API keys, and unrelated tenant/user PII are redacted (`<REDACTED>`), while preserving harmless diagnostic trace/correlation metadata cleanly?
 
 ### 5.2 Strict 3-Way Verdict State Machine (`findings.json`)
-Validate `findings.json` strictly against [`validators/report-schema.json`](validators/report-schema.json) using `node validators/validate-findings.cjs <findings.json>`:
+Validate `findings.json` strictly against [`validators/report-schema.json`](../../../validators/report-schema.json) using `node validators/validate-findings.cjs <findings.json>`:
 
 | Verdict | Allowed Semantics & Required Schema Fields | Strict Prohibitions |
 | :--- | :--- | :--- |

@@ -45,7 +45,7 @@ bash -n install.sh uninstall.sh
    - [index.js](index.js)
    - Verified automatically by [tests/test_suite_integrity.py](tests/test_suite_integrity.py).
 2. **Valid Markdown Links & Continuous Catalog Numbering:**
-   - [tests/test_suite_integrity.py](tests/test_suite_integrity.py) verifies that every relative link in root `*.md` files points to a real file and that entry numbers in [Universal_Cybersecurity_Attack_Encyclopedia.md](Universal_Cybersecurity_Attack_Encyclopedia.md) remain contiguous (`1..532` unless expanded with matching counts).
+   - [tests/test_suite_integrity.py](tests/test_suite_integrity.py) verifies that every relative link across root, `docs/`, and `skills/security-audit-skill-all/` points to a real file and that entry numbers in [Universal_Cybersecurity_Attack_Encyclopedia.md](skills/security-audit-skill-all/references/Universal_Cybersecurity_Attack_Encyclopedia.md) remain contiguous (`1..532` unless expanded with matching counts).
 3. **Zero Third-Party Runtime Dependencies:** Keep [validators/](validators/report-schema.json), [scripts/check_versions_eol.py](scripts/check_versions_eol.py), and [scripts/generate_pdf_report.py](scripts/generate_pdf_report.py) strictly pure-stdlib so air-gapped and sandboxed audits remain self-contained.
 4. **Installer Safety & Clean Repository State:**
    - Never commit generated self-audit reports (`*_Security_Audit_Report_*`), `__pycache__/`, `scratch/`, or `artifacts/`.

@@ -8,12 +8,9 @@ This document explains how **Security-Audit-Skill-All (`v3.0.3`)** works interna
 
 ```text
 Security-Audit-Skill-All/
-├── SKILL.md                         # Master orchestrator manual & 6-stage engine
-├── AUDIT-*.md (25 modules)          # Domain, language, architecture, differential & availability playbooks
-├── CROSS-REFERENCE-MATRIX.md        # Maps 28 domains + 40+ stacks to modules
-├── LANGUAGE-GREP-PATTERNS.md        # Multi-language sink & secret regex reference
-├── Universal_Cybersecurity_Attack_Encyclopedia.md  # 532 cataloged weakness classes + §19 discovery
-├── REPORT-TEMPLATE.md               # Standardized executive & technical report structure
+├── skills/security-audit-skill-all/
+│   ├── SKILL.md                     # Master orchestrator manual & 6-stage engine
+│   └── references/                  # 25 AUDIT-*.md playbooks, Matrix, Grep Patterns, Report Template & 532-entry Encyclopedia
 ├── data/
 │   └── eol-baseline.json            # Offline runtime, framework, and OS EOL/LTS dataset
 ├── scripts/
@@ -27,6 +24,7 @@ Security-Audit-Skill-All/
 ├── tests/
 │   ├── test_check_versions_eol.py   # EOL evaluation, private filter, and host probe tests
 │   └── test_suite_integrity.py      # Manifest parity, link integrity, POSIX guard, & PDF safety tests
+├── docs/                            # ARCHITECTURE.md & INSTALL.md
 ├── install.ps1 / uninstall.ps1      # Windows installer (NTFS junctions or filtered copy)
 ├── install.sh  / uninstall.sh       # Linux/macOS installer (Bash >= 3.2 safe, symlinks or filtered tar copy)
 └── .{claude-plugin,codex-plugin,agents,opencode,codex,gemini}/  # Native cross-harness manifests
@@ -37,11 +35,11 @@ Security-Audit-Skill-All/
 ## 2. Six-Stage Audit Pipeline
 
 1. **Phase 1 — 4-Track Recon & Currency Baseline:** Builds an architecture baseline (`architecture.md`), extracts runtime/library/OS EOL currency via [scripts/check_versions_eol.py](../scripts/check_versions_eol.py), and initializes `coverage-ledger.json`.
-2. **Phase 2 — Multi-Wave Hunting & Critics:** Runs isolated read-only hunters across matching language/domain modules (`AUDIT-*.md`) and encyclopedia categories, followed by Coverage-Critic review.
+2. **Phase 2 — Multi-Wave Hunting & Critics:** Runs isolated read-only hunters across matching language/domain modules (`references/AUDIT-*.md`) and encyclopedia categories, followed by Coverage-Critic review.
 3. **Phase 3 — Adversarial Candidate Verification:** Fresh verifiers independently attempt refutation, grading each candidate as `confirmed`, `needs_validation` (**no severity**), or `rejected`.
 4. **Phase 4 — Machine Schema Gate:** Validates both JSON outputs deterministically with `node validators/validate-findings.cjs` and `node validators/validate-coverage-ledger.cjs`.
 5. **Phase 5 — Independent Record Verification:** Confirms line traces, severity alignment (`overall_severity <= impact`), and remediation notes match actual workspace state.
-6. **Phase 6 — Report & Executive PDF Generation:** Populates [REPORT-TEMPLATE.md](../REPORT-TEMPLATE.md) and compiles a print-ready A4 PDF via [scripts/generate_pdf_report.py](../scripts/generate_pdf_report.py).
+6. **Phase 6 — Report & Executive PDF Generation:** Populates [REPORT-TEMPLATE.md](../skills/security-audit-skill-all/references/REPORT-TEMPLATE.md) and compiles a print-ready A4 PDF via [scripts/generate_pdf_report.py](../scripts/generate_pdf_report.py).
 
 ---
 

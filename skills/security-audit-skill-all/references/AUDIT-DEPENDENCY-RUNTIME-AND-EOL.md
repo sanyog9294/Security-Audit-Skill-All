@@ -12,7 +12,7 @@
 - **Domain Code:** `SUP` (Software Supply Chain / Dependencies / Runtimes) and `OS` (Host OS Packages & Kernel Currency)
 - **Parent Weakness Classes / Tactics:** `Outdated / Unsupported Component`, `Known Vulnerable Component`, `Insufficient Integrity Verification`, `Insecure Configuration`
 - **Two-Mode Privacy Gate (Zero Source / Secret / Private-Namespace Exfiltration):**
-  1. **Default Offline Mode (Zero Outbound Egress):** Extract exact component versions statically from manifests/lockfiles/Dockerfiles/CI YAML (or read-only host package commands) and match against bundled/cached [`data/eol-baseline.json`](data/eol-baseline.json), offline OSV/Trivy DBs (`osv-scanner --offline`, `trivy --skip-db-update`), or local OS package managers.
+  1. **Default Offline Mode (Zero Outbound Egress):** Extract exact component versions statically from manifests/lockfiles/Dockerfiles/CI YAML (or read-only host package commands) and match against bundled/cached [`data/eol-baseline.json`](../../../data/eol-baseline.json), offline OSV/Trivy DBs (`osv-scanner --offline`, `trivy --skip-db-update`), or local OS package managers.
   2. **Explicit Opt-In Public Metadata Mode (`--allow-online`):** Permitted **only** when authorized for public open-source ecosystems. Strip **all** source code, file paths, secrets, internal scopes (`@corp/*`, `Corp.*`), private registry URLs, VCS SSH/HTTPS Git dependencies, and unrecognized private package names before querying ONLY sanitized `(product/ecosystem, public_package, version)` tuples against public advisory/lifecycle metadata (`endoflife.date/api/v1`, `api.osv.dev/v1/querybatch`, or official public registries).
 
 ---
